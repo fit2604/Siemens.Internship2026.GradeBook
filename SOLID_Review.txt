@@ -1,0 +1,24 @@
+SOLID Principles Review & Fixes
+
+1. Single Responsibility Principle (SRP) Violation
+
+
+Where: ItemController.cs (GetAll() method, the lines where totalCount and averageValue are calculated, and an anonymous response is created).
+
+Why it is a violation ? Controller should only be responsible for handling HTTP requests and returning responses (routing). Here, the controller calculates statistics (business logic), which violates SRP.
+
+Applied fix: I moved the business logic into a newly created Service Layer (GradeService), leaving the Controller to only call that service and return the result.
+
+2. Dependency Inversion Principle (DIP) Violation
+
+
+Where: ItemController.cs (the lines with Console.WriteLine(...)).
+
+Why it is a violation: The Controller depends directly on a low-level concrete implementation (Console) for logging. This makes the code hard to test and modify (e.g., if we want to write logs to a file, we would have to modify the Controller).
+
+Applied fix: I replaced Console.WriteLine with the dependency injection of an abstract interface ILogger<GradeController>, thus adhering to standard .NET practices.
+
+3. Necessary Renaming (Clean Code):
+
+
+The project is called GradeBook, so I renamed Item to Grade, ItemController to GradeController, IItemReader to IGradeRepository, and ItemRepository to GradeRepository to accurately reflect the application's domain (Domain-Driven Design).
